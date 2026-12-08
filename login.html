@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Secure sign in to Smart Expense Tracker with two-factor authentication." />
+  <meta name="robots" content="noindex" />
+  <title>Sign in · Smart Expense Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth">
+    <!-- ================= Brand panel ================= -->
+    <section class="auth__brand">
+      <div class="brand-logo">
+        <div class="brand-logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="brand-logo__text">
+          <span class="brand-logo__name">Smart Expense</span>
+          <span class="brand-logo__sub">Tracker</span>
+        </div>
+      </div>
+
+      <div class="brand-body">
+        <h1>Your money, protected by two-factor authentication.</h1>
+        <p>Sign in with your password and a one-time code sent to your email. Every session is encrypted, rate-limited and monitored.</p>
+        <ul class="brand-points">
+          <li><span data-icon="shield-check"></span><span>Email OTP verification on every sign-in</span></li>
+          <li><span data-icon="lock"></span><span>Passwords and codes stored only as strong hashes</span></li>
+          <li><span data-icon="clock"></span><span>Automatic sign-out after inactivity</span></li>
+          <li><span data-icon="key"></span><span>Backup recovery codes and device alerts</span></li>
+        </ul>
+      </div>
+
+      <div class="brand-foot">© <span id="year">2026</span> Smart Expense Tracker · Personal Finance Manager</div>
+    </section>
+
+    <!-- ================= Form panel ================= -->
+    <section class="auth__panel">
+      <div class="auth-card">
+        <div class="auth-card__head">
+          <span class="auth-card__badge"><span data-icon="shield-check"></span><span id="cardBadge">Secure access</span></span>
+          <h2 id="cardTitle">Welcome back</h2>
+          <p class="auth-card__sub" id="cardSub">Sign in to continue to your dashboard.</p>
+        </div>
+
+        <div class="notice" id="notice" role="alert" aria-live="polite">
+          <span data-icon="alert"></span><span id="noticeText"></span>
+        </div>
+
+        <!-- ---------- Step: Login (password) ---------- -->
+        <form class="step is-active" id="step-login" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email address</label>
+            <div class="input-wrap">
+              <span class="lead" data-icon="mail"></span>
+              <input type="email" id="loginEmail" autocomplete="username" placeholder="you@example.com" required />
+            </div>
+            <small class="field__error" id="err-loginEmail"></small>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrap">
+              <span class="lead" data-icon="lock"></span>
+              <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Your password" required />
+              <button class="toggle-eye" type="button" data-toggle="loginPassword" aria-label="Show password"><span data-icon="eye"></span></button>
+            </div>
+            <small class="field__error" id="err-loginPassword"></small>
+          </div>
+          <div class="auth-row">
+            <label class="remember"><input type="checkbox" id="rememberMe" /> Keep me signed in</label>
+            <button class="link" type="button" data-goto="forgot">Forgot password?</button>
+          </div>
+          <button class="btn btn--primary" type="submit" id="loginSubmit">
+            <span data-icon="arrow-right"></span><span>Continue</span>
+          </button>
+          <p class="auth-foot">New here? <button class="link" type="button" data-goto="register">Create an account</button></p>
+        </form>
+
+        <!-- ---------- Step: OTP ---------- -->
+        <form class="step" id="step-otp" novalidate>
+          <p class="field__hint" style="margin-top:0;margin-bottom:16px;">
+            Enter the 6-digit code we emailed to <strong id="otpEmail">your email</strong>. It expires in 5 minutes and can be used once.
+          </p>
+          <div class="field">
+            <label for="otp1">Verification code</label>
+            <div class="otp" id="otpGroup">
+              <input id="otp1" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1" />
+              <input id="otp2" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input id="otp3" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input id="otp4" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input id="otp5" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input id="otp6" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+            <small class="field__error" id="err-otp"></small>
+          </div>
+          <div class="meta-line">
+            <span class="countdown" id="otpCountdown">Expires in 5:00</span>
+            <span>Didn't get it? <button class="link" type="button" id="resendOtp">Resend code</button></span>
+          </div>
+          <div class="auth-row" style="margin-top:18px;">
+            <button class="link" type="button" data-goto="login">← Back to sign in</button>
+            <button class="link" type="button" data-goto="recovery">Use a recovery code</button>
+          </div>
+          <button class="btn btn--primary" type="submit" id="otpSubmit">
+            <span data-icon="shield-check"></span><span>Verify &amp; continue</span>
+          </button>
+        </form>
+
+        <!-- ---------- Step: Recovery code ---------- -->
+        <form class="step" id="step-recovery" novalidate>
+          <p class="field__hint" style="margin-top:0;margin-bottom:16px;">Use one of your saved backup recovery codes to sign in without an email code.</p>
+          <div class="field">
+            <label for="recEmail">Email address</label>
+            <div class="input-wrap"><span class="lead" data-icon="mail"></span>
+              <input type="email" id="recEmail" autocomplete="username" placeholder="you@example.com" required /></div>
+            <small class="field__error" id="err-recEmail"></small>
+          </div>
+          <div class="field">
+            <label for="recPassword">Password</label>
+            <div class="input-wrap"><span class="lead" data-icon="lock"></span>
+              <input type="password" id="recPassword" autocomplete="current-password" placeholder="Your password" required />
+              <button class="toggle-eye" type="button" data-toggle="recPassword" aria-label="Show password"><span data-icon="eye"></span></button></div>
+            <small class="field__error" id="err-recPassword"></small>
+          </div>
+          <div class="field">
+            <label for="recCode">Recovery code</label>
+            <div class="input-wrap input-wrap--plain">
+              <input type="text" id="recCode" placeholder="XXXXX-XXXXX" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.14em;font-weight:600;" required /></div>
+            <small class="field__error" id="err-recCode"></small>
+          </div>
+          <button class="btn btn--primary" type="submit" id="recSubmit">
+            <span data-icon="key"></span><span>Sign in with recovery code</span>
+          </button>
+          <p class="auth-foot"><button class="link" type="button" data-goto="login">← Back to sign in</button></p>
+        </form>
+
+        <!-- ---------- Step: Register ---------- -->
+        <form class="step" id="step-register" novalidate>
+          <div class="field">
+            <label for="regName">Full name</label>
+            <div class="input-wrap"><span class="lead" data-icon="user"></span>
+              <input type="text" id="regName" autocomplete="name" maxlength="60" placeholder="Your name" required /></div>
+            <small class="field__error" id="err-regName"></small>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email address</label>
+            <div class="input-wrap"><span class="lead" data-icon="mail"></span>
+              <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com" required /></div>
+            <small class="field__error" id="err-regEmail"></small>
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <div class="input-wrap"><span class="lead" data-icon="lock"></span>
+              <input type="password" id="regPassword" autocomplete="new-password" placeholder="Create a strong password" required />
+              <button class="toggle-eye" type="button" data-toggle="regPassword" aria-label="Show password"><span data-icon="eye"></span></button></div>
+            <div class="meter" id="pwMeter" data-level="0"><span></span><span></span><span></span><span></span></div>
+            <p class="meter-label" id="pwLabel">At least 8 characters, with letters and numbers.</p>
+            <small class="field__error" id="err-regPassword"></small>
+          </div>
+          <div class="field">
+            <label for="regConfirm">Confirm password</label>
+            <div class="input-wrap"><span class="lead" data-icon="lock"></span>
+              <input type="password" id="regConfirm" autocomplete="new-password" placeholder="Repeat your password" required /></div>
+            <small class="field__error" id="err-regConfirm"></small>
+          </div>
+          <button class="btn btn--primary" type="submit" id="regSubmit">
+            <span data-icon="user-plus"></span><span>Create account</span>
+          </button>
+          <p class="auth-foot">Already registered? <button class="link" type="button" data-goto="login">Sign in</button></p>
+        </form>
+
+        <!-- ---------- Step: Verify email ---------- -->
+        <form class="step" id="step-verify" novalidate>
+          <p class="field__hint" style="margin-top:0;margin-bottom:16px;">
+            We emailed a 6-digit confirmation code to <strong id="verifyEmail">your email</strong>. Enter it to activate your account.
+          </p>
+          <div class="field">
+            <label for="verifyCode">Email verification code</label>
+            <div class="input-wrap input-wrap--plain">
+              <input type="text" id="verifyCode" inputmode="numeric" maxlength="6" placeholder="123456"
+                     style="letter-spacing:.4em;font-size:19px;font-weight:700;text-align:center;" required /></div>
+            <small class="field__error" id="err-verifyCode"></small>
+          </div>
+          <button class="btn btn--primary" type="submit" id="verifySubmit">
+            <span data-icon="check"></span><span>Verify email</span>
+          </button>
+          <div class="meta-line">
+            <span class="muted">Didn't receive it?</span>
+            <button class="link" type="button" id="resendVerify">Resend verification email</button>
+          </div>
+          <p class="auth-foot"><button class="link" type="button" data-goto="login">← Back to sign in</button></p>
+        </form>
+
+        <!-- ---------- Step: Forgot password ---------- -->
+        <form class="step" id="step-forgot" novalidate>
+          <div class="field">
+            <label for="forgotEmail">Email address</label>
+            <div class="input-wrap"><span class="lead" data-icon="mail"></span>
+              <input type="email" id="forgotEmail" autocomplete="email" placeholder="you@example.com" required /></div>
+            <small class="field__error" id="err-forgotEmail"></small>
+          </div>
+          <button class="btn btn--primary" type="submit" id="forgotSubmit">
+            <span data-icon="send"></span><span>Send reset code</span>
+          </button>
+          <p class="auth-foot"><button class="link" type="button" data-goto="login">← Back to sign in</button></p>
+        </form>
+
+        <!-- ---------- Step: Reset password ---------- -->
+        <form class="step" id="step-reset" novalidate>
+          <p class="field__hint" style="margin-top:0;margin-bottom:16px;">Enter the reset code we emailed you, then choose a new password.</p>
+          <div class="field">
+            <label for="resetCode">Reset code</label>
+            <div class="input-wrap input-wrap--plain">
+              <input type="text" id="resetCode" inputmode="numeric" maxlength="6" placeholder="123456"
+                     style="letter-spacing:.4em;font-size:19px;font-weight:700;text-align:center;" required /></div>
+            <small class="field__error" id="err-resetCode"></small>
+          </div>
+          <div class="field">
+            <label for="resetPassword">New password</label>
+            <div class="input-wrap"><span class="lead" data-icon="lock"></span>
+              <input type="password" id="resetPassword" autocomplete="new-password" placeholder="Create a strong password" required />
+              <button class="toggle-eye" type="button" data-toggle="resetPassword" aria-label="Show password"><span data-icon="eye"></span></button></div>
+            <small class="field__error" id="err-resetPassword"></small>
+          </div>
+          <div class="field">
+            <label for="resetConfirm">Confirm new password</label>
+            <div class="input-wrap"><span class="lead" data-icon="lock"></span>
+              <input type="password" id="resetConfirm" autocomplete="new-password" placeholder="Repeat your password" required /></div>
+            <small class="field__error" id="err-resetConfirm"></small>
+          </div>
+          <button class="btn btn--primary" type="submit" id="resetSubmit">
+            <span data-icon="key"></span><span>Update password</span>
+          </button>
+          <p class="auth-foot"><button class="link" type="button" data-goto="login">← Back to sign in</button></p>
+        </form>
+
+        <!-- ---------- Step: Done ---------- -->
+        <div class="step" id="step-done">
+          <div class="notice notice--ok is-visible" style="margin-bottom:6px;">
+            <span data-icon="check-circle"></span><span id="doneText">All set.</span>
+          </div>
+          <button class="btn btn--primary" type="button" id="doneContinue" style="margin-top:12px;">
+            <span data-icon="arrow-right"></span><span>Continue</span>
+          </button>
+        </div>
+
+        <div class="dev-hint" id="devHint">
+          <strong>Development mode.</strong> Codes are filled automatically when available.
+          Open the <a href="/dev-inbox" target="_blank" rel="noopener">development inbox</a> if you need to inspect an email.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

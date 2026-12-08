@@ -1,0 +1,63 @@
+From: Smart Expense Tracker <no-reply@smart-expense.local>
+To: api.1796720587846@example.com
+Subject: Reset your password
+Message-ID: <b1848cfe-dd1b-297f-cda2-64656781ff53@smart-expense.local>
+Date: Tue, 08 Dec 2026 09:03:09 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--_NmP-8d234d4afae84e39-Part_1"
+
+----_NmP-8d234d4afae84e39-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Your password reset code is 152337
+----_NmP-8d234d4afae84e39-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><body style=3D"margin:0;padding:0;background:#f4f6fb;f=
+ont-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,=
+Arial,sans-serif;">
+  <div style=3D"max-width:520px;margin:0 =
+auto;padding:32px 16px;">
+    <div style=3D"background:#ffffff;border:1px =
+solid #e6eaf1;border-radius:16px;overflow:hidden;">
+      <div style=3D"background:linear-gradient(135deg,#6366f1,=
+#4338ca);padding:22px 26px;">
+        <div style=3D"color:#ffffff;font-size=
+:17px;font-weight:800;letter-spacing:-.02em;">Smart Expense Tracker</div>
+        <div style=3D"color:rgba(255,255,255,.8);font-size:12px;font-weight=
+:600;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;">Securit=
+y notification</div>
+      </div>
+      <div style=3D"padding:26px;">
+        <h1 style=3D"margin:0 0 10px;font-size:19px;color:#0f172a;">Reset =
+your password</h1>
+        <div style=3D"color:#475569;font-size:14px;line-=
+height:1.6;"><p style=3D"margin:0;">We received a request to reset your =
+password. Enter the code below or use the button to choose a new password.=
+</p></div>
+        <div style=3D"margin:20px 0;padding:18px;background:#f1f=
+3ff;border:1px solid #dfe3ff;border-radius:12px;text-align:center;">
+      <div style=3D"color:#64748b;font-size:12px;font-weight:700;letter-spa=
+cing:.1em;text-transform:uppercase;margin-bottom:8px;">Your verification =
+code</div>
+      <div style=3D"font-size:32px;font-weight:800;letter-spacin=
+g:.28em;color:#4338ca;">152337</div>
+    </div><div style=3D"margin:20px =
+0;"><a href=3D"https://localhost:8443/login.html?reset=3D152337&amp;email=
+=3Dapi.1796720587846%40example.com" style=3D"display:inline-block;backgroun=
+d:#4f46e5;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px=
+;padding:12px 22px;border-radius:10px;">Reset my password</a></div>
+        <div style=3D"color:#94a3b8;font-size:12.5px;line-height:1.=
+6;margin-top:22px;"><p style=3D"margin:0;">This code expires in 15 minutes =
+and can only be used once. If you did not request it, no action is needed.=
+</p></div>
+      </div>
+    </div>
+    <div style=3D"text-align:center;colo=
+r:#94a3b8;font-size:11.5px;margin-top:16px;">Sent by Smart Expense Tracker.=
+ If you did not request this, you can safely ignore it.</div>
+  </div></body></html>
+----_NmP-8d234d4afae84e39-Part_1--
